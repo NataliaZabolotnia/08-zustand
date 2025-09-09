@@ -38,18 +38,18 @@ export const fetchNotes = async (
   return res.data;
 };
 
-export const postNote = async (newNote: NewNote): Promise<Note> => {
-  const res = await axios.post<Note>(
-    `https://notehub-public.goit.study/api/notes`,
-    newNote,
-    {
-      headers: {
-        Authorization: `Bearer ${myKey}`,
-      },
-    }
-  );
-  return res.data;
-};
+// export const postNote = async (newNote: NewNote): Promise<Note> => {
+//   const res = await axios.post<Note>(
+//     `https://notehub-public.goit.study/api/notes/all`,
+//     newNote,
+//     {
+//       headers: {
+//         Authorization: `Bearer ${myKey}`,
+//       },
+//     }
+//   );
+//   return res.data;
+// };
 
 export const deleteNote = async (noteId: string): Promise<Note> => {
   const res = await axios.delete<Note>(
@@ -85,4 +85,21 @@ export const getTags = async (): Promise<string[]> => {
     )
   );
   return [...uniqueTags];
+};
+export type NewNoteData = {
+  title: string;
+  content: string;
+  tag: string;
+};
+export const createNote = async (data: NewNoteData) => {
+  const res = await axios.post<Note>(
+    "https://notehub-public.goit.study/api/notes",
+    data,
+    {
+      headers: {
+        Authorization: `Bearer ${myKey}`,
+      },
+    }
+  );
+  return res.data;
 };

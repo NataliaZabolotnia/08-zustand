@@ -11,7 +11,7 @@ import NoteForm from "@/components/NoteForm/NoteForm";
 import Modal from "@/components/Modal/Modal";
 import { useDebouncedCallback } from "use-debounce";
 import StatusWrapper from "@/components/StatusWrapper/StatusWrapper";
-
+import Link from "next/link";
 interface NotesProps {
   initialPage: number;
   initialQuery: string;
@@ -21,10 +21,10 @@ interface NotesProps {
 export default function Notes({ initialPage, initialQuery, tag }: NotesProps) {
   const [searchText, setSearchText] = useState(initialQuery);
   const [currentPage, setCurrentPage] = useState(initialPage);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState("");
-  const openModal = () => setIsModalOpen(true);
-  const closeModal = () => setIsModalOpen(false);
+  // const openModal = () => setIsModalOpen(true);
+  // const closeModal = () => setIsModalOpen(false);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ["notes", currentPage, searchText, tag],
@@ -58,8 +58,8 @@ export default function Notes({ initialPage, initialQuery, tag }: NotesProps) {
             onPageChange={handlePageChange}
           />
         )}
-        <button className={css.button} onClick={openModal}>
-          Create note +
+        <button className={css.button}>
+          <Link href="/notes/action/create">Create note +</Link>
         </button>
       </header>
       <h2 className={css.title}>
@@ -75,11 +75,11 @@ export default function Notes({ initialPage, initialQuery, tag }: NotesProps) {
         <NoteList notes={data?.notes ?? []} />
       </StatusWrapper>
 
-      {isModalOpen && (
+      {/* {isModalOpen && (
         <Modal onClose={closeModal}>
           <NoteForm onCancel={closeModal} />
         </Modal>
-      )}
+      )} */}
     </div>
   );
 }
