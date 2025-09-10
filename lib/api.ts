@@ -45,7 +45,7 @@ export const fetchNotes = async (
     );
     fetchNotesCache.set(cacheKey, res.data);
     return res.data;
-  } catch (error: any) {
+  } catch (error: unknown) {
     if (axios.isAxiosError(error) && error.response?.status === 429) {
       await new Promise((r) => setTimeout(r, 1500));
       const res = await axios.get<FetchNotesResponse>(
