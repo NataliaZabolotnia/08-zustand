@@ -7,8 +7,7 @@ import { fetchNotes } from "@/lib/api";
 import NoteList from "@/components/NoteList/NoteList";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import Pagination from "@/components/Pagination/Pagination";
-// import NoteForm from "@/components/NoteForm/NoteForm";
-// import Modal from "@/components/Modal/Modal";
+
 import { useDebouncedCallback } from "use-debounce";
 import StatusWrapper from "@/components/StatusWrapper/StatusWrapper";
 import Link from "next/link";
@@ -22,7 +21,7 @@ export default function Notes({ initialPage, initialQuery, tag }: NotesProps) {
   const [searchText, setSearchText] = useState(initialQuery);
   const [currentPage, setCurrentPage] = useState(initialPage);
 
-  const [inputValue, setInputValue] = useState("");
+  const [inputValue, setInputValue] = useState(initialQuery);
   const { data, isLoading, error } = useQuery({
     queryKey: ["notes", currentPage, searchText, tag],
     queryFn: () => fetchNotes(currentPage, searchText, tag),

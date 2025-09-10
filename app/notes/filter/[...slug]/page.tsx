@@ -17,12 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const tag = slug[0] === "all" ? undefined : slug[0];
 
   return {
-    title: `Note filters:${tag}`,
-    description: `Note filters:${tag}`,
+    title: `Notes tagged with "${tag}"`,
+    description: `Notes tagged with "${tag}"`,
     openGraph: {
-      title: `Note filters:${tag}`,
-      description: `Note filters:${tag}`,
-      url: `https://08-zustand-absz.vercel.app/${tag}`,
+      title: `Notes tagged with "${tag}"`,
+      description: `Notes tagged with "${tag}"`,
+      url: `https://08-zustand-absz.vercel.app/notes/filter/${tag ?? "all"}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

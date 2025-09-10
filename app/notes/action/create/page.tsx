@@ -1,7 +1,7 @@
 import css from "@/app/notes/action/create/CreateNote.module.css";
-import NoteForm from "@/components/NoteForm/NoteForm";
 import { Metadata } from "next";
-import CreateNoteClient from "@/app/notes/action/create/CreateNoteClient";
+import NoteForm from "@/components/NoteForm/NoteForm";
+
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "New note",
@@ -29,7 +29,7 @@ export default function CreateNotePage() {
       <main className={css.main}>
         <div className={css.container}>
           <h1 className={css.title}>Create note</h1>
-          <CreateNoteClient />
+          <NoteForm />
         </div>
       </main>
     </div>

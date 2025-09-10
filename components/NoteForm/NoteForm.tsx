@@ -6,12 +6,21 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { createNote, NewNoteData, getTags } from "@/lib/api";
 import { useNoteDraftStore } from "@/lib/store/noteStore";
+import { useEffect } from "react";
 
 export default function NoteForm() {
   const queryClient = useQueryClient();
   const router = useRouter();
-
   const { draft, setDraft, clearDraft } = useNoteDraftStore();
+
+  useEffect(() => {
+    const isEmpty = !draft.title && !draft.content && draft.tag === "Todo";
+
+    if (isEmpty) {
+      clearDraft();
+    }
+  }, []);
+
   const handleChange = (
     event: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -34,7 +43,7 @@ export default function NoteForm() {
     mutate(values);
   };
 
-  const handleCancel = () => router.push(`/notes/filter/all`);
+  const handleCancel = () => router.back();
 
   const initialValues: NewNote = {
     title: "",
