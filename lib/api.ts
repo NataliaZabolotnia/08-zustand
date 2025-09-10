@@ -38,19 +38,6 @@ export const fetchNotes = async (
   return res.data;
 };
 
-// export const postNote = async (newNote: NewNote): Promise<Note> => {
-//   const res = await axios.post<Note>(
-//     `https://notehub-public.goit.study/api/notes/all`,
-//     newNote,
-//     {
-//       headers: {
-//         Authorization: `Bearer ${myKey}`,
-//       },
-//     }
-//   );
-//   return res.data;
-// };
-
 export const deleteNote = async (noteId: string): Promise<Note> => {
   const res = await axios.delete<Note>(
     `https://notehub-public.goit.study/api/notes/${noteId}`,

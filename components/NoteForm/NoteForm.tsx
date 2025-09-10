@@ -20,13 +20,12 @@ export default function NoteForm() {
     setDraft({ ...draft, [event.target.name]: event.target.value });
   };
 
-  const { mutate } = useMutation({
+  const { mutate, isPending, isError, isSuccess } = useMutation({
     mutationFn: createNote,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
       clearDraft();
-      router.push(`/notes/filter/all`);
-      clearDraft();
+      router.back();
     },
   });
 
@@ -63,7 +62,7 @@ export default function NoteForm() {
           type="text"
           name="title"
           required
-          defaultValue={draft?.content}
+          value={draft.title}
           onChange={handleChange}
           className={css.input}
         />
@@ -76,7 +75,7 @@ export default function NoteForm() {
           name="content"
           rows={8}
           className={css.textarea}
-          defaultValue={draft?.content}
+          value={draft.content}
           onChange={handleChange}
         />
       </div>
@@ -87,7 +86,7 @@ export default function NoteForm() {
           id="tag"
           name="tag"
           className={css.select}
-          defaultValue={draft?.content}
+          value={draft.tag}
           onChange={handleChange}
         >
           <option value="Todo">Todo</option>
@@ -106,11 +105,7 @@ export default function NoteForm() {
         >
           Cancel
         </button>
-        <button
-          type="submit"
-          className={css.submitButton}
-          // disabled={mutation.isPending}
-        >
+        <button type="submit" className={css.submitButton} disabled={isPending}>
           Create note
         </button>
       </div>

@@ -1,5 +1,3 @@
-// app/lib/stores/noteStore.ts
-
 import { create } from "zustand";
 import { NewNoteData } from "../api";
 import { persist } from "zustand/middleware";
