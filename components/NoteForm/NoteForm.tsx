@@ -13,14 +13,6 @@ export default function NoteForm() {
   const router = useRouter();
   const { draft, setDraft, clearDraft } = useNoteDraftStore();
 
-  useEffect(() => {
-    const isEmpty = !draft.title && !draft.content && draft.tag === "Todo";
-
-    if (isEmpty) {
-      clearDraft();
-    }
-  }, [draft.title, draft.content, draft.tag, clearDraft]);
-
   const handleChange = (
     event: React.ChangeEvent<
       HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
