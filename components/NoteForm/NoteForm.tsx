@@ -4,7 +4,7 @@ import * as Yup from "yup";
 import type { NewNote } from "../../types/note";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { createNote, NewNoteData } from "@/lib/api";
+import { createNote, NewNoteData, getTags } from "@/lib/api";
 import { useNoteDraftStore } from "@/lib/store/noteStore";
 import { useEffect } from "react";
 

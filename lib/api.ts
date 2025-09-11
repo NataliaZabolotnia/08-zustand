@@ -7,8 +7,6 @@ interface FetchNotesResponse {
 }
 const myKey = process.env.NEXT_PUBLIC_NOTEHUB_TOKEN;
 
-const fetchNotesCache = new Map<string, FetchNotesResponse>();
-
 export const fetchNotes = async (
   page: number,
   searchText: string,
@@ -27,41 +25,17 @@ export const fetchNotes = async (
     params.tag = tag;
   }
 
-  const cacheKey = JSON.stringify(params);
-
-  if (fetchNotesCache.has(cacheKey)) {
-    return fetchNotesCache.get(cacheKey)!;
-  }
-
-  try {
-    const res = await axios.get<FetchNotesResponse>(
-      `https://notehub-public.goit.study/api/notes`,
-      {
-        params,
-        headers: {
-          Authorization: `Bearer ${myKey}`,
-        },
-      }
-    );
-    fetchNotesCache.set(cacheKey, res.data);
-    return res.data;
-  } catch (error: unknown) {
-    if (axios.isAxiosError(error) && error.response?.status === 429) {
-      await new Promise((r) => setTimeout(r, 1500));
-      const res = await axios.get<FetchNotesResponse>(
-        `https://notehub-public.goit.study/api/notes`,
-        {
-          params,
-          headers: {
-            Authorization: `Bearer ${myKey}`,
-          },
-        }
-      );
-      fetchNotesCache.set(cacheKey, res.data);
-      return res.data;
+  const res = await axios.get<FetchNotesResponse>(
+    `https://notehub-public.goit.study/api/notes`,
+    {
+      params,
+      headers: {
+        Authorization: `Bearer ${myKey}`,
+      },
     }
-    throw error;
-  }
+  );
+
+  return res.data;
 };
 
 export const deleteNote = async (noteId: string): Promise<Note> => {
@@ -87,19 +61,17 @@ export const fetchNoteById = async (noteId: Note["id"]) => {
   );
   return res.data;
 };
-let tagsCache: string[] | null = null;
 
 export const getTags = async (): Promise<string[]> => {
-  if (tagsCache) return tagsCache;
-
-  const notesRes = await fetchNotes(1, "");
-  const uniqueTags = new Set(
-    notesRes.notes
-      .map((note) => note.tag)
-      .filter((tag): tag is NoteTag => typeof tag === "string")
+  const notesRes: FetchNotesResponse = await fetchNotes(1, "");
+  const uniqueTags = Array.from(
+    new Set(
+      notesRes.notes
+        .map((note) => note.tag)
+        .filter((tag): tag is NoteTag => typeof tag === "string")
+    )
   );
-  tagsCache = Array.from(uniqueTags);
-  return tagsCache;
+  return [...uniqueTags];
 };
 
 export type NewNoteData = {

@@ -25,7 +25,7 @@ export default function Notes({ initialPage, initialQuery, tag }: NotesProps) {
   const { data, isLoading, error } = useQuery({
     queryKey: ["notes", currentPage, searchText, tag],
     queryFn: () => fetchNotes(currentPage, searchText, tag),
-    placeholderData: keepPreviousData,
+    // placeholderData: keepPreviousData,
   });
 
   const updateSearchQuery = useDebouncedCallback((value: string) => {
